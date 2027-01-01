@@ -20,3 +20,7 @@
 #define NRF24_IRQ 6
 #define SD_MISO 13
 #define SD_CS 21
+#define SS 10
+#define MOSI 11
+#define MISO 13
+#define SCK 12
