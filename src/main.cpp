@@ -4,7 +4,23 @@
 #include <SD.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
-#include "board_pins.h"
+
+#define TFT_RST 8
+#define TFT_DC 9
+#define TFT_CS 10
+#define TFT_MOSI 11
+#define TFT_SCK 12
+#define BTN_UP 38
+#define BTN_DOWN 39
+#define BTN_LEFT 40
+#define BTN_RIGHT 41
+#define BTN_OK 42
+#define BTN_BACK 2
+#define CC1101_CS 15
+#define NRF24_CS 5
+#define NRF24_CE 4
+#define SD_MISO 13
+#define SD_CS 21
 
 Adafruit_ST7735 tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 int menu = 0;
@@ -65,16 +81,13 @@ void setup() {
   digitalWrite(CC1101_CS, HIGH);
   digitalWrite(NRF24_CS, HIGH);
   digitalWrite(NRF24_CE, LOW);
-
   tft.initR(INITR_GREENTAB);
   tft.setRotation(0);
   tft.fillScreen(ST77XX_RED); delay(600);
   tft.fillScreen(ST77XX_GREEN); delay(600);
   tft.fillScreen(ST77XX_BLUE); delay(600);
-
   SPI.begin(TFT_SCK, SD_MISO, TFT_MOSI, SD_CS);
   sdOk = SD.begin(SD_CS);
-
   mostraMsg("BOOT OK", sdOk ? "SD: OK" : "SD: FALHOU", "Tela: OK");
 }
 
