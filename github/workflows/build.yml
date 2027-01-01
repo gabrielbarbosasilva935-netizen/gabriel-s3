@@ -1,0 +1,33 @@
+name: Build Gabriel S3
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar PlatformIO
+        run: pip install platformio esptool
+
+      - name: Compilar
+        run: pio run -e gabriel-s3-st7735
+
+      - name: Juntar tudo num bin so
+        run: |
+          cd .pio/build/gabriel-s3-st7735
+          python -m esptool --chip esp32s3 merge_bin -o firmware-merged.bin --flash_mode qio --flash_freq 80m --flash_size 16MB 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin
+
+      - name: Entregar o bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: gabriel-s3-bin
+          path: .pio/build/gabriel-s3-st7735/firmware-merged.bin
