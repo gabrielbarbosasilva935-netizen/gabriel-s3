@@ -4,9 +4,9 @@
 #include <SD.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
-#include "pins_arduino.h"
+#include "board_pins.h"
 
-Adafruit_ST7735 tft(TFT_CS, TFT_DC, TFT_RST);
+Adafruit_ST7735 tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 int menu = 0;
 const char* itens[] = {"WiFi Scan", "Botoes Teste", "SD Status", "Radios Pinos", "Sobre"};
 const int totalItens = 5;
@@ -26,7 +26,7 @@ void desenhaMenu() {
   tft.setTextSize(1);
   tft.setCursor(5, 5);
   tft.setTextColor(ST77XX_YELLOW);
-  tft.println("GABRIEL S3 V2");
+  tft.println("GABRIEL S3 V3");
   tft.setTextColor(ST77XX_WHITE);
   for (int i = 0; i < totalItens; i++) {
     tft.setCursor(10, 25 + i * 18);
@@ -59,18 +59,22 @@ void setup() {
   pinMode(BTN_RIGHT, INPUT_PULLUP);
   pinMode(BTN_OK, INPUT_PULLUP);
   pinMode(BTN_BACK, INPUT_PULLUP);
-  pinMode(TFT_CS, OUTPUT);
   pinMode(CC1101_CS, OUTPUT);
   pinMode(NRF24_CS, OUTPUT);
   pinMode(NRF24_CE, OUTPUT);
-  digitalWrite(TFT_CS, HIGH);
   digitalWrite(CC1101_CS, HIGH);
   digitalWrite(NRF24_CS, HIGH);
   digitalWrite(NRF24_CE, LOW);
-  SPI.begin(TFT_SCK, SD_MISO, TFT_MOSI, TFT_CS);
-  tft.initR(INITR_BLACKTAB);
+
+  tft.initR(INITR_GREENTAB);
   tft.setRotation(0);
+  tft.fillScreen(ST77XX_RED); delay(600);
+  tft.fillScreen(ST77XX_GREEN); delay(600);
+  tft.fillScreen(ST77XX_BLUE); delay(600);
+
+  SPI.begin(TFT_SCK, SD_MISO, TFT_MOSI, SD_CS);
   sdOk = SD.begin(SD_CS);
+
   mostraMsg("BOOT OK", sdOk ? "SD: OK" : "SD: FALHOU", "Tela: OK");
 }
 
@@ -86,6 +90,6 @@ void loop() {
     if (menu == 1) mostraMsg("BOTOES", "Up/Down OK", "BACK p/ voltar");
     if (menu == 2) mostraMsg("SD", sdOk ? "Cartao OK" : "Sem cartao", "CS: GPIO21");
     if (menu == 3) mostraMsg("RADIOS", "CC1101 CS15 GDO0 7", "nRF24 CS5 CE4");
-    if (menu == 4) mostraMsg("SOBRE", "Gabriel S3 V2", "Base sem radio");
+    if (menu == 4) mostraMsg("SOBRE", "Gabriel S3 V3", "Base sem radio");
   }
 }
