@@ -4,8 +4,6 @@
 #include <SD.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
-#include <BLEDevice.h>
-#include <BLEScan.h>
 #include <RF24.h>
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
 
