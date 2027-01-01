@@ -16,7 +16,7 @@ jobs:
       - name: Juntar bin
         run: |
           cd .pio/build/gabriel-s3-st7735
-          python -m esptool --chip esp32s3 merge-bin -o firmware-merged.bin --flash-mode qio --flash-freq 80m --flash-size 16MB 0x0 bootloader.bin 0x8000 partitions.bin 0x10000 firmware.bin
+          python -m esptool --chip esp32s3 merge-bin -o firmware-merged.bin --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader.bin 0x8000 partitions.bin 0x10000 firmware.bin
       - uses: actions/upload-artifact@v4
         with:
           name: gabriel-s3-bin
